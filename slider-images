@@ -1,0 +1,80 @@
+var i = 0;
+var images = [];
+var slideTime = 4000; // 4 seconds
+
+images[0] = '/wp-content/uploads/2024/02/jared-goff-stare-2.jpg';
+images[1] = '/wp-content/uploads/2024/03/dalton-kincaid-with-football-2.jpg';
+images[2] = '/wp-content/uploads/2025/09/cooper-kupp-seahawks-smile.jpg';
+images[3] = '/wp-content/uploads/2024/02/dawson-knox-smile.jpg';
+images[4] = '/wp-content/uploads/2024/02/james-conner-media-day.jpg';
+images[5] = '/wp-content/uploads/2024/02/joel-bitonio-face-forward.jpg';
+images[6] = '/wp-content/uploads/2024/02/dallas-goedert-yelling.jpg';
+images[7] = '/wp-content/uploads/2024/02/Bernhard-Raimann-tackle.jpg';
+images[8] = '/wp-content/uploads/2024/02/Bobby-Okereke-stare.jpg';
+images[9] = '/wp-content/uploads/2025/09/brandin-cooks-saints-smile.jpg';
+images[10] = '/wp-content/uploads/2025/09/Carson-Wentz-Vikings.jpg';
+images[11] = '/wp-content/uploads/2025/09/Chidobe-Awuzie-stare-3.jpg';
+images[12] = '/wp-content/uploads/2024/02/Garett-Bolles-scream.jpg';
+images[13] = '/wp-content/uploads/2024/02/Jake-Browning-throw.jpg';
+images[14] = '/wp-content/uploads/2024/03/luke-musgrave-catch.jpg';
+images[15] = '/wp-content/uploads/2025/09/matthew-bergeron-2.jpg';
+images[16] = '/wp-content/uploads/2025/09/paulson-adebo-2.jpg';
+images[17] = '/wp-content/uploads/2024/10/rome-odunze-photo-shoot.jpg';
+
+// Add images to background container
+images.forEach(image => {
+ 
+  document.querySelectorAll('.header .background-inner').forEach(bgInner => {
+   
+     let elem = document.createElement("img");
+  elem.setAttribute("src", image);
+  elem.classList.add('background-inner-image');
+
+    bgInner.appendChild(elem);
+  })
+});
+
+function shuffle(array) {
+  let currentIndex = array.length,  randomIndex;
+
+  // While there remain elements to shuffle.
+  while (currentIndex > 0) {
+    // Pick a remaining element.
+    randomIndex = Math.floor(Math.random() * currentIndex);
+    currentIndex--;
+
+    // And swap it with the current element.
+    [array[currentIndex], array[randomIndex]] = [
+      array[randomIndex], array[currentIndex]];
+  }
+
+  return array;
+}
+var indexArray = shuffle(Array(images.length).fill().map((_,i) => i));
+
+
+function changePicture() {
+  // hide previous
+  if(document.querySelector(`.background-inner-image.-is-visible`)) {
+    document.querySelectorAll(`.background-inner-image.-is-visible`).forEach(activebgImage => {
+      activebgImage.classList.remove('-is-visible');
+    })
+  }
+
+  //show new one
+  let curIndex = indexArray[i]+1;
+
+  document.querySelectorAll(`.background-inner-image:nth-child(${curIndex})`).forEach(nextBGImage => {
+    nextBGImage.classList.add('-is-visible');
+  })
+
+
+  if (i < indexArray.length - 1) {
+      i++;
+  } else {
+      i = 0;
+  }
+  setTimeout(changePicture, slideTime);
+}
+
+window.onload = changePicture;
